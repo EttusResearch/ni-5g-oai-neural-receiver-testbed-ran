@@ -1,0 +1,20 @@
+FROM oai_ue:1 
+ARG BUILD_OPTION
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Europe/Paris
+
+WORKDIR /oai-ran
+
+# build all targets so final targets can be created afterwards
+RUN /bin/sh oaienv && \
+    cd cmake_targets && \
+    mkdir -p log && \
+    ./build_oai -C -w USRP --nrUE --ninja $BUILD_OPTION && \
+    # Mainly to see if the sanitize option was perfectly executed
+    ldd ran_build/build/nr-uesoftmodem
+
+# Adding a health check grep "[n]r-uesoftmodem" search with regex to exclude grep itself from the result.
+HEALTHCHECK --interval=5s --timeout=3s CMD ps aux | grep "[n]r-uesoftmodem" || exit 1
+
+WORKDIR /oai-ran
+CMD ["./cmake_targets/ran_build/build/nr-uesoftmodem", "--usrp-args", "type=x4xx,addr=192.168.10.2,clock_source=external,time_source=external", "--phy-test", "--nokrnmod", "1", "-O", "./targets/PROJECTS/GENERIC-NR-5GC/CONF/ue.conf", "--reconfig-file", "./reconfig.raw", "--rbconfig-file", "./rbconfig.raw", "--ue-rxgain", "40", "--ue-txgain", "10", "--ue-ta", "20.6e-06"]

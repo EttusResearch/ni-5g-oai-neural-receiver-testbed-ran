@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+curl https://pyenv.run | bash
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc 
+echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc 
+echo 'eval "$(pyenv init -)"' >> ~/.bashrc 
+echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc 
+echo 'alias sudo='sudo PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="$LD_LIBRARY_PATH"'' >> ~/.bashrc 
+echo '# CUDA and CUDNN for TF 2.14' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cuda_runtime/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cublas/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cufft/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/curand/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cusolver/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cusparse/lib/' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cudnn/lib/' >> ~/.bashrc 
+echo '# For libnvinfer required for tensorrt' >> ~/.bashrc 
+echo 'export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/tensorrt/' >> ~/.bashrc 
+echo '# For dealing with ptx errors tensorflow' >> ~/.bashrc 
+echo 'export PATH=$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cuda_nvcc/bin/:$PATH' >> ~/.bashrc
+. $HOME/.bashrc
+
+# export PYENV_ROOT="$HOME/.pyenv"
+# [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+# eval "$(pyenv init -)"
+# eval "$(pyenv virtualenv-init -)"
+
+pyenv update
+pyenv install 3.9.10 && \
+pyenv global 3.9.10 && \
+pyenv virtualenv 3.9.10 tf214
+# /root/.pyenv/versions/3.9.10/bin/python3.9 -m pip install --upgrade pip
+# pip install tensorflow[and-cuda]==2.14
+# 
+# FILENAME=libtensorflow-gpu-linux-x86_64-2.14.0.tar.gz
+# wget -q --no-check-certificate https://storage.googleapis.com/tensorflow/libtensorflow/${FILENAME} && \
+# tar -C /usr/local -xzf ${FILENAME} && \
+# ldconfig /usr/local/lib
+# 
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cuda_runtime/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cublas/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cufft/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/curand/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cusolver/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cusparse/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cudnn/lib/
+# export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/tensorrt/
+# export PATH=$HOME/.pyenv/versions/3.9.10/envs/tf214/lib/python3.9/site-packages/nvidia/cuda_nvcc/bin/:$PATH

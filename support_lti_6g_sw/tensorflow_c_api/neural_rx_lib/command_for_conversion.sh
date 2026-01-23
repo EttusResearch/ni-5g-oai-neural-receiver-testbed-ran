@@ -1,0 +1,1 @@
+python /home/bbachman/tf214/neural_rx_lib/export_keras_model_to_SavedModel_TRT.py --model-path /home/bbachman/tf214/neural_rx_lib/dummy.h5 --save-path /home/bbachman/tf214/neural_rx_lib/dummy/ --saved-model-format trt_frozen_graph --trt-precision FP32

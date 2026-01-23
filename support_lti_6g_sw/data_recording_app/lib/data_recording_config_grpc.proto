@@ -1,0 +1,26 @@
+// python3 -m grpc_tools.protoc -I. --python_out=. --pyi_out=. --grpc_python_out=. ./data_recording_config_grpc.proto
+
+syntax = "proto3";
+
+package datarecordingconfig;
+
+service ConfigService {
+  rpc SendConfig (ConfigRequest) returns (ConfigResponse);
+  rpc CheckStatus (StatusRequest) returns (StatusResponse);
+}
+
+message ConfigRequest {
+  string config_data = 1;
+}
+
+message ConfigResponse {
+  string message = 1;
+}
+
+message StatusRequest {
+  string request_id = 1;
+}
+
+message StatusResponse {
+  string status = 1;
+}
